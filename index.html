@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهندسة الرياضيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#f6b100;--tx:#14213d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Cairo,Tahoma,Arial,sans-serif;color:#eaf2ff;background:#0b2545 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke='%2389b4ff' stroke-opacity='.2' stroke-width='1.5'%3E%3Cpath d='M20 100L90 20L120 100Z'/%3E%3Cpath d='M140 220L200 140L225 220Z'/%3E%3Ccircle cx='170' cy='60' r='30'/%3E%3Cpath d='M170 60L200 60M20 200h60M20 200l20-35'/%3E%3C/g%3E%3Ctext x='24' y='150' fill='%2389b4ff' fill-opacity='.25' font-size='28' font-family='serif'%3E%E2%88%A0 %CE%94 %E2%89%85%3C/text%3E%3Ctext x='120' y='195' fill='%23f6b100' fill-opacity='.2' font-size='22' font-family='serif'%3E%CF%80 a%C2%B2+b%C2%B2%3C/text%3E%3C/svg%3E") fixed;line-height:1.8}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:.3em 0 0;font-weight:900;color:var(--ac);text-align:center}
+.sub{text-align:center;margin:0 0 14px;font-weight:700}
+.card{background:#fff;color:var(--tx);border-radius:14px;padding:14px 18px;margin:12px 0;box-shadow:0 4px 14px #0006}
+.card h3{margin:.2em 0;color:#0b2545}
+.rule{border-right:6px solid var(--ac);background:#fff6d9}
+input[type=text],input[type=password]{width:100%;padding:12px;font:inherit;border-radius:10px;border:2px solid #89b4ff;margin:6px 0}
+.btn,button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;background:var(--ac);color:#14213d;margin:4px 3px}
+button:disabled{opacity:.5;cursor:default}
+.ghost{background:#e6edf9}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;background:#12386b;color:#fff;font-size:1.1rem}.tabs .on{background:var(--ac);color:#14213d}
+.icons{display:grid;gap:10px;margin-top:14px}
+.icons a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700}
+.icons span{font-size:1.6rem}
+ol.stp{padding-right:22px}ol.stp li{margin:6px 0}
+.fb{margin-right:8px}.good{color:#1e9e5a}.bad{color:#d64545}
+details summary{cursor:pointer;font-weight:700}
+.opt{display:block;width:100%;text-align:right;background:#e6edf9;margin:6px 0}
+.opt:hover{background:#cfe0ff}
+svg.tri{width:100%;max-height:160px;background:#f3f7ff;border-radius:10px}
+input[type=range]{width:100%}
+footer{text-align:center;margin:20px 0}
+footer button{background:transparent;color:#9db8e8;text-decoration:underline;font-weight:400}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style></head><body>
+<main id="app"></main>
+<script id="cfg" type="application/json">{"ph":"8e2a7b9f6fa301a8ea1c10b1fadf4730632e5a8b4032b345f51d4c0ceb7c5dcd","th":"ef213725d75eb824a9ebe0a54fe72ede04edc4d54599e7a6615df02e48a75afc"}</script>
+<script>
+const $=s=>document.querySelector(s),A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let cfg=JSON.parse($('#cfg').textContent);
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const TEACHER_WA='96569943365';
+const L=[['💬','للاستفسارات اضغط هنا <bdi dir="ltr">+96569943365</bdi>','https://wa.me/96569943365','#1faa59'],
+['✈️','للانضمام إلى التليجرام لمزيد من الملفات','https://t.me/+pjyOcLAg1NY3ZTRk','#229ed9'],
+['📸','للمزيد من الاختبارات انضم إلى انستجرام','https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&utm_source=qr','#c2185b'],
+['👥','الانضمام إلى مجتمع الواتساب','https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO','#0e7a6b'],
+['📞','اضغط هنا للتواصل','https://wa.me/201023083227','#6a3fc9']];
+const head=`<h1>مهندسة الرياضيات</h1><p class="sub">الصف الثامن 3-3 &nbsp;|&nbsp; تطابق مثلثين بثلاثة أضلاع (ض . ض . ض)</p>`;
+const foot=`<footer><button data-act="teacher">لوحة المعلم</button><div id="tp"></div></footer>`;
+
+function gate(){
+ $('#app').innerHTML=head+`<div class="card"><h3>أدخل كلمة السر للدخول</h3><input type="password" id="pw" placeholder="كلمة السر" autocomplete="off"><button data-act="login">دخول</button><b id="pe" class="bad"></b></div>
+ <div class="icons">${L.map(l=>`<a href="${l[2]}" target="_blank" rel="noopener" style="background:${l[3]}"><span>${l[0]}</span>${l[1]}</a>`).join('')}</div>`+foot;
+}
+const S={tab:'ex',step:'name',name:'',i:0,ans:[]};
+function main(){
+ $('#app').innerHTML=head+`<div class="tabs"><button data-act="tab" data-t="ex" class="on">شرح تفاعلي</button><button data-act="tab" data-t="qz">الاختبار</button></div><div id="body"></div>`+foot;
+ show();
+}
+function show(){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+ $('#body').innerHTML=S.tab==='ex'?explain():quiz();
+ if(S.tab==='ex')drawTri();
+}
+/* ---------- explanation ---------- */
+function tri(a,b,c,ox,rot){
+ const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(b*b-x*x,0)),mn=Math.min(0,x),mx=Math.max(c,x),s=Math.min(150/(mx-mn),100/y);
+ const P=[[0,0],[c,0],[x,y]].map(([X,Y])=>rot?[ox+(mx-X)*s,20+Y*s]:[ox+(X-mn)*s,125-Y*s]);
+ const m=(i,j,t)=>`<text x="${(P[i][0]+P[j][0])/2}" y="${(P[i][1]+P[j][1])/2+(rot?-4:12)}" font-size="13" text-anchor="middle" fill="#0b2545">${A(t)}</text>`;
+ return `<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${rot?'#ffe9a8':'#cfe0ff'}" stroke="#0b2545" stroke-width="2"/>`+m(0,1,c)+m(0,2,b)+m(1,2,a);
+}
+function drawTri(){
+ const g=id=>+$('#'+id).value,a=g('sa'),b=g('sb'),c=g('sc');
+ ['sa','sb','sc'].forEach(i=>$('#v'+i).textContent=A($('#'+i).value));
+ const ok=a+b>c&&a+c>b&&b+c>a;
+ $('#tsvg').innerHTML=ok?tri(a,b,c,10,0)+tri(a,b,c,200,1):'';
+ $('#tmsg').innerHTML=ok?'<b class="good">المثلثان متطابقان لأن الأضلاع الثلاثة متناظرة ومتساوية (ض . ض . ض)</b>':'<b class="bad">لا يمكن رسم مثلث: مجموع أي ضلعين يجب أن يكون أكبر من الضلع الثالث</b>';
+}
+const stp=(t,g,steps)=>`<div class="card"><h3>${t}</h3><p>${g}</p><ol class="stp">${steps.map(s=>`<li hidden>${s}</li>`).join('')}</ol><button data-act="next">إظهار الخطوة التالية</button></div>`;
+const qc=(t,ok)=>`<div class="qc" data-ok="${ok}"><p>${t}</p><button class="ghost" data-act="qc" data-v="1">نعم</button><button class="ghost" data-act="qc" data-v="0">لا</button><b class="fb"></b></div>`;
+const ex=(t,body)=>`<details class="card"><summary>${t}</summary>${body}</details>`;
+function explain(){return `
+<div class="card rule"><h3>القاعدة</h3><p>يتطابق المثلثان إذا تطابق كلّ ضلع في أحدهما مع نظيره في المثلث الآخر. نعبّر عن ذلك بـ (ضلع، ضلع، ضلع) ونرمز لها بـ ( ض . ض . ض ). وبعد إثبات التطابق نستنتج تطابق الزوايا الثلاث المناظرة.</p></div>
+<div class="card"><h3>استكشف: غيّر أطوال الأضلاع</h3>
+<label>الضلع الأول: <b id="vsa"></b> سم<input type="range" id="sa" min="2" max="12" value="6"></label>
+<label>الضلع الثاني: <b id="vsb"></b> سم<input type="range" id="sb" min="2" max="12" value="5"></label>
+<label>الضلع الثالث: <b id="vsc"></b> سم<input type="range" id="sc" min="2" max="12" value="4"></label>
+<svg class="tri" id="tsvg" viewBox="0 0 400 140"></svg><div id="tmsg"></div></div>
+<div class="card"><h3>دورك الآن: هل المثلثان متطابقان؟</h3>
+${qc('أ) مثلثان أضلاعهما ٦ ، ٧ ، ٩ في الأول و ٩ ، ٦ ، ٧ في الثاني',1)}
+${qc('ب) مثلثان أضلاعهما ٣ ، ٥ ، ٨ في الأول و ٥ ، ٨ ، ٤ في الثاني',0)}
+${qc('ج) مثلثان يشتركان في ضلع طوله ٥ سم، وكلّ ضلعين آخرين متناظرين متطابقان',1)}</div>
+${stp('مثال (١): جسر ميلو','المعطيات: ع ن ≅ هـ ن = ٤ سم ، ع و ≅ هـ و = ٦ سم ، ق(ع) = ٧٢°. أثبت أنّ: Δ ع ن و ≅ Δ هـ ن و ثمّ أوجد ق(هـ)',['في Δ ع ن و ، Δ هـ ن و:','(١) ع ن ≅ هـ ن (معطى)','(٢) ع و ≅ هـ و (معطى)','(٣) ن و ≅ ن و (ضلع مشترك)','∴ Δ ع ن و ≅ Δ هـ ن و (ض . ض . ض)','وينتج من التطابق أنّ ∠هـ ≅ ∠ع','∴ ق(هـ) = ٧٢°'])}
+${stp('مثال (٢): الطائرة الورقية','المعطيات: ص م ≅ ص ل = ٨ سم ، م س ≅ ل س = ٥ سم. أثبت أنّ: Δ ص م س ≅ Δ ص ل س وأنّ ص س ينصّف ∠(ل ص م)',['في Δ ص م س ، Δ ص ل س:','(١) ص م ≅ ص ل (معطى)','(٢) م س ≅ ل س (معطى)','(٣) ص س ≅ ص س (ضلع مشترك)','∴ Δ ص م س ≅ Δ ص ل س (ض . ض . ض)','وينتج أنّ ق(م ص س) = ق(ل ص س)','∴ ص س ينصّف ∠(ل ص م) لأنّ المنصّف يقسم الزاوية إلى زاويتين متطابقتين'])}
+<h3>تمارين ذاتية (بأرقام جديدة)</h3>
+${ex('١) أ ب ≅ أ جـ = ٧ سم ، أ د ≅ أ هـ = ٥ سم ، ب د ≅ جـ هـ = ٢ سم. أثبت أنّ Δ أ ب د ≅ Δ أ جـ هـ وأنّ ∠ب أ د ≅ ∠جـ أ هـ','<p>أ ب ≅ أ جـ (معطى) ، أ د ≅ أ هـ (معطى) ، ب د ≅ جـ هـ (معطى)<br>∴ Δ أ ب د ≅ Δ أ جـ هـ (ض . ض . ض)<br>وينتج أنّ ∠ب أ د ≅ ∠جـ أ هـ لأنهما زاويتان متناظرتان.</p>')}
+${ex('٢) أ ب جـ د شكل رباعي: أ ب = أ د = ٦ سم ، ب جـ = د جـ = ٩ سم ، ق(أ ب جـ) = ١٠٥°. أثبت أنّ Δ أ ب جـ ≅ Δ أ د جـ ، وأوجد ق(أ د جـ) ، وأثبت أنّ أ جـ منصّف ∠(ب أ د)','<p>أ ب ≅ أ د (معطى) ، ب جـ ≅ د جـ (معطى) ، أ جـ ضلع مشترك<br>∴ Δ أ ب جـ ≅ Δ أ د جـ (ض . ض . ض)<br>∠أ د جـ ≅ ∠أ ب جـ فإنّ ق(أ د جـ) = ١٠٥°<br>∠ب أ جـ ≅ ∠د أ جـ فإنّ أ جـ ينصّف ∠(ب أ د).</p>')}
+${ex('٣) أ ب جـ د شبه منحرف متطابق الضلعين فيه أ ب = د جـ = ٥ سم. أثبت أنّ Δ أ ب جـ ≅ Δ د جـ ب','<p>أ ب ≅ د جـ (الساقان المتطابقان) ، أ جـ ≅ د ب (قطرا شبه المنحرف المتطابق الضلعين متطابقان) ، ب جـ ضلع مشترك<br>∴ Δ أ ب جـ ≅ Δ د جـ ب (ض . ض . ض).</p>')}
+${ex('٤) متوازي أضلاع أ ب جـ د فيه أ ب = ٨ سم ، ب جـ = ٥ سم ، وأ جـ قطر. أثبت أنّ Δ أ ب جـ ≅ Δ جـ د أ','<p>أ ب ≅ جـ د = ٨ سم (ضلعان متقابلان في متوازي الأضلاع) ، ب جـ ≅ د أ = ٥ سم (ضلعان متقابلان) ، أ جـ ضلع مشترك<br>∴ Δ أ ب جـ ≅ Δ جـ د أ (ض . ض . ض).</p>')}
+${ex('٥) دائرة مركزها و ونصف قطرها ٦ سم ، أ ب ≅ أ جـ = ٩ سم. أثبت أنّ Δ أ ب و ≅ Δ أ جـ و','<p>أ ب ≅ أ جـ (معطى) ، ب و ≅ جـ و = ٦ سم (أنصاف أقطار الدائرة متطابقة) ، أ و ضلع مشترك<br>∴ Δ أ ب و ≅ Δ أ جـ و (ض . ض . ض).</p>')}
+<div class="card"><b>سؤال تفكير:</b> هل كلّ المثلثات المتطابقة الأضلاع متطابقة؟ فكّر: مثلثان متطابقا الأضلاع طول ضلع الأول ٥ سم والثاني ٧ سم، هل هما متطابقان؟</div>`}
+/* ---------- quiz ---------- */
+const Q=[
+['مثلث أضلاعه ٦ ، ٧ ، ٩ ومثلث آخر أضلاعه ٩ ، ٦ ، ٧. هل هما متطابقان؟',['نعم، بحسب (ض . ض . ض)','لا','لا يمكن الحكم','نعم، بحسب الزوايا فقط'],0],
+['مثلث أضلاعه ٥ ، ٨ ، ٩ ومثلث آخر أضلاعه ٥ ، ٨ ، ١٠. هل هما متطابقان؟',['نعم','لا، لأنّ الضلع الثالث غير متطابق','نعم، لأنّ ضلعين متطابقان','لا يمكن الحكم'],1],
+['في Δ ع ن و ، Δ هـ ن و: ع ن ≅ هـ ن ، ع و ≅ هـ و ، ما سبب تطابقهما؟',['ن و ضلع مشترك فيتحقق (ض . ض . ض)','لأنهما متقابلان بالرأس','لأنّ الزوايا متساوية','لا يتطابقان'],0],
+['إذا كان Δ ع ن و ≅ Δ هـ ن و وكان ق(ع) = ٥٨° فإنّ ق(هـ) =',['٣٢°','٥٨°','١٢٢°','١٨٠°'],1],
+['في الطائرة الورقية: ص م ≅ ص ل = ١٠ سم ، م س ≅ ل س = ٦ سم ، ق(م ص س) = ٣٥° فإنّ ق(ل ص م) =',['٣٥°','٧٠°','١٧٥°','٥٥°'],1],
+['متوازي أضلاع أ ب جـ د فيه القطر أ جـ و أ ب = ٩ سم. الضلع المناظر لـ أ ب في Δ جـ د أ هو',['جـ د','د أ','أ جـ','ب جـ'],0],
+['أ ، ب ، جـ نقاط على دائرة مركزها و ونصف قطرها ٧ سم. فإنّ و ب = و جـ =',['٧ سم','١٤ سم','٣٫٥ سم','لا يمكن تحديده'],0],
+['مثلثان متطابقا الأضلاع، طول ضلع الأول ٥ سم والثاني ٧ سم. هل هما متطابقان؟',['نعم','لا، لاختلاف أطوال الأضلاع','نعم، لأنّ زواياهما ٦٠°','لا يمكن الحكم'],1]];
+function quiz(){
+ if(S.step==='name')return `<div class="card"><h3>الاختبار (${A(Q.length)} أسئلة)</h3><p>اكتب اسمك الثلاثي. هذا الحقل إجباري قبل بدء الاختبار.</p><input type="text" id="nm" placeholder="اسم الطالب" value="${S.name.replace(/"/g,'&quot;')}"><button data-act="name">متابعة</button><b id="ne" class="bad"></b></div>`;
+ if(S.step==='confirm'){const d=document.createElement('b');d.textContent=S.name;return `<div class="card"><h3>تأكيد قبل البدء</h3><p>الاسم: ${d.outerHTML}</p><p>تأكد من صحة اسمك، فلن تستطيع تغييره بعد بدء الاختبار.</p><button data-act="start">تأكيد وبدء الاختبار</button><button class="ghost" data-act="edit">تعديل الاسم</button></div>`}
+ if(S.step==='q'){const q=Q[S.i];return `<div class="card"><p>السؤال ${A(S.i+1)} من ${A(Q.length)}</p><h3>${q[0]}</h3>${q[1].map((o,k)=>`<button class="opt" data-act="ans" data-k="${k}">${o}</button>`).join('')}</div>`}
+ const sc=S.ans.filter((a,i)=>a===Q[i][2]).length,wrong=Q.map((q,i)=>[q,i]).filter(([q,i])=>S.ans[i]!==q[2]);
+ const d=document.createElement('b');d.textContent=S.name;
+ return `<div class="card"><h3>انتهى الاختبار</h3><p>الطالب: ${d.outerHTML}</p><h3>النتيجة: ${A(sc)} من ${A(Q.length)}</h3>
+ ${wrong.length?`<p>مراجعة الأسئلة الخاطئة:</p><ul>${wrong.map(([q,i])=>`<li>${q[0]}<br><b class="good">الإجابة الصحيحة: ${q[1][q[2]]}</b></li>`).join('')}</ul>`:'<p class="good"><b>أحسنت! جميع إجاباتك صحيحة</b></p>'}
+ <button data-act="send" data-sc="${sc}">إرسال النتيجة للمعلم عبر واتساب</button><button class="ghost" data-act="retry">إعادة الاختبار</button></div>`}
+/* ---------- teacher ---------- */
+function build(c){const e=document.documentElement.cloneNode(true);e.querySelector('#cfg').textContent=JSON.stringify(c).replace(/</g,'\\u003c');e.querySelector('#app').innerHTML='';return '<!DOCTYPE html>'+e.outerHTML}
+function teacherPanel(){const t=$('#tp');if(t.innerHTML){t.innerHTML='';return}
+ t.innerHTML=`<div class="card" style="text-align:right"><h3>لوحة المعلم</h3><input type="password" id="tc" placeholder="رمز المعلم الحالي"><input type="password" id="np" placeholder="كلمة سر الطلاب الجديدة"><input type="password" id="nt" placeholder="رمز معلم جديد (اختياري)"><button data-act="save">حفظ التغيير</button><div id="tm"></div></div>`}
+async function saveCfg(){
+ const m=$('#tm'),say=(t,c)=>{m.innerHTML=`<b class="${c}"></b>`;m.firstChild.textContent=t};
+ if(await sha($('#tc').value)!==cfg.th)return say('رمز المعلم غير صحيح','bad');
+ const np=$('#np').value.trim(),nt=$('#nt').value.trim();
+ if(np.length<3)return say('كلمة السر يجب ألا تقل عن ٣ أحرف','bad');
+ const n={ph:await sha(np),th:nt?await sha(nt):cfg.th};
+ try{const art=window.claude&&await claude.use('artifact');if(!art)return say('التغيير متاح فقط من حساب مالك الصفحة (سجّل الدخول وافتح الرابط)','bad');
+  say('جارٍ الحفظ... سيُعاد تحميل الصفحة','good');await art.publish(build(n))}catch(e){say('تعذر الحفظ. تأكد أنك مالك الصفحة','bad')}}
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='login'){const v=$('#pw').value;if(await sha(v)===cfg.ph)main();else $('#pe').textContent='كلمة السر غير صحيحة'}
+ else if(a==='tab'){S.tab=b.dataset.t;show()}
+ else if(a==='next'){const c=b.closest('.card'),h=c.querySelector('li[hidden]');if(h)h.hidden=false;if(!c.querySelector('li[hidden]')){b.disabled=true;b.textContent='اكتمل الحل'}}
+ else if(a==='qc'){const p=b.closest('.qc'),f=p.querySelector('.fb'),ok=b.dataset.v===p.dataset.ok;f.className='fb '+(ok?'good':'bad');f.textContent=ok?'إجابة صحيحة':'إجابة خاطئة، راجع القاعدة (ض . ض . ض)'}
+ else if(a==='name'){const v=$('#nm').value.trim();if(v.length<2)$('#ne').textContent='اكتب اسمك أولاً';else{S.name=v;S.step='confirm';show()}}
+ else if(a==='edit'){S.step='name';show()}
+ else if(a==='start'){S.step='q';S.i=0;S.ans=[];show()}
+ else if(a==='ans'){S.ans[S.i]=+b.dataset.k;if(++S.i>=Q.length)S.step='done';show()}
+ else if(a==='retry'){S.step='confirm';show()}
+ else if(a==='send'){const t=`نتيجة اختبار مهندسة الرياضيات - الصف الثامن 3-3\nالطالب: ${S.name}\nالنتيجة: ${b.dataset.sc} من ${Q.length}`;window.open(`https://wa.me/${TEACHER_WA}?text=${encodeURIComponent(t)}`,'_blank','noopener')}
+ else if(a==='teacher')teacherPanel();
+ else if(a==='save')saveCfg();
+});
+document.addEventListener('input',e=>{if(/^s[abc]$/.test(e.target.id))drawTri()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw')document.querySelector('[data-act=login]').click()});
+gate();
+</script></body></html>
